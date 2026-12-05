@@ -22,3 +22,6 @@
   .listing-grid { grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
   .listing-media { position: sticky; top: 88px; }
 }
+
+/* Keep the main action above the phone tab bar while scrolling. */
+@media (max-width: 899px) { .request-cta { position: sticky; bottom: calc(68px + env(safe-area-inset-bottom)); z-index: 5; padding: 8px 0; background: var(--bg); } }

@@ -33,7 +33,10 @@ export default function FoodMap({ pins, center, zoom = 12, me, draggable, onMove
     if (isDark()) el.current!.classList.add('dark-tiles');
     layer.current = L.layerGroup().addTo(m);
     map.current = m;
-    return () => { m.remove(); map.current = null; };
+    // Redraw tiles when the box changes size, e.g. when switching from list to map on a phone.
+    const ro = new ResizeObserver(() => m.invalidateSize());
+    ro.observe(el.current!);
+    return () => { ro.disconnect(); m.remove(); map.current = null; };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { map.current?.setView(center, map.current.getZoom() || zoom); }, [center[0], center[1]]); // eslint-disable-line react-hooks/exhaustive-deps

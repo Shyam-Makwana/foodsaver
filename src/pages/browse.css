@@ -1,7 +1,7 @@
 .filters { display: grid; gap: 14px; margin-bottom: 20px; }
 .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter); }
 .chips .chip { flex: none; }
-.select-sm { min-height: 38px; width: auto; padding: 6px 10px; }
+.select-sm { min-height: 36px; width: auto; padding: 4px 10px; font-size: 0.9rem; }
 .seg button svg { width: 16px; height: 16px; vertical-align: -3px; }
 .browse { display: grid; gap: 20px; }
 .browse-list { display: grid; gap: 12px; align-content: start; }
@@ -10,7 +10,8 @@
 .view-map .browse-list { display: none; }
 @media (min-width: 900px) {
   .browse { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
-  .view-list .browse-map, .view-map .browse-list { display: block; }
+  .view-list .browse-map { display: block; }
+  .view-map .browse-list { display: grid; }
   .browse-list .grid-cards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
   .browse-map { position: sticky; top: 84px; }
   .browse-map .map { height: calc(100vh - 110px); }

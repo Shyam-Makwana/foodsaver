@@ -71,7 +71,7 @@ export default function Layout() {
       </footer>
       <nav className="tabbar" aria-label="Main">
         <NavLink to="/browse"><Icon name="search" />Find</NavLink>
-        <NavLink to={user ? '/activity' : '/how-it-works'}><Icon name={user ? 'activity' : 'info'} />{user ? 'Activity' : 'About'}</NavLink>
+        <NavLink to={user ? '/activity' : '/how-it-works'}><Icon name={user ? 'activity' : 'info'} />{user ? 'Activity' : 'How it works'}</NavLink>
         <NavLink to="/post" className="post-tab"><span className="plus"><Icon name="plus" /></span>Post</NavLink>
         <NavLink to="/inbox"><Icon name="bell" />Inbox{unread > 0 && <span className="count-dot num">{unread > 9 ? '9+' : unread}</span>}</NavLink>
         <NavLink to={user ? '/profile' : '/login'}><Icon name="user" />{user ? 'Profile' : 'Log in'}</NavLink>

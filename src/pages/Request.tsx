@@ -44,7 +44,7 @@ export default function RequestPage() {
 
   return (
     <div className="wrap page" style={{ maxWidth: 820 }}>
-      <Link to={r.role === 'donor' ? `/food/${r.listing.id}` : '/activity/requests'} className="btn btn-link small back"><Icon name="back" />{r.role === 'donor' ? 'Back to listing' : 'Your requests'}</Link>
+      <Link to={r.role === 'donor' ? `/food/${r.listing.id}` : '/activity/requests'} className="btn btn-link small back"><Icon name="back" />{r.role === 'donor' ? 'Back to listing' : 'Food I asked for'}</Link>
       <div className="card pad stack">
         <div className="req-head">
           <div className="req-thumb"><Photo id={r.listing.photo_id} category="meal" alt="" /></div>
@@ -75,7 +75,7 @@ export default function RequestPage() {
             <a className="btn btn-ghost btn-sm" style={{ justifySelf: 'start' }} target="_blank" rel="noreferrer" href={`https://www.openstreetmap.org/directions?to=${r.listing.lat},${r.listing.lng}`}><Icon name="directions" />Get directions</a>
           </section>
         )}
-        <div style={{ height: 220 }}>
+        <div className="req-map">
           <Suspense fallback={<div className="map skel" />}>
             <FoodMap pins={[{ id: r.id, lat: r.listing.lat, lng: r.listing.lng, title: r.listing.title }]} center={[r.listing.lat, r.listing.lng]} zoom={r.listing.exact ? 16 : 14} label="Pickup location" />
           </Suspense>

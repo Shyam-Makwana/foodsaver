@@ -5,7 +5,7 @@
 .lede { font-size: 1.125rem; color: var(--ink-2); max-width: 46ch; }
 .live-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 0.875rem; font-weight: 600; }
 .live-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); box-shadow: 0 0 0 4px var(--leaf-soft); }
-.hero-cards { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(230px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; margin: 0 calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
+.hero-cards { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(230px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); padding-bottom: 4px; margin: 0 calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
 .hero-card { scroll-snap-align: start; }
 .hero-skel { min-height: 300px; }
 @media (min-width: 960px) {
@@ -15,7 +15,7 @@
   .hero-card.c0 { grid-row: span 2; align-self: center; }
 }
 
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 0; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: start; margin: 8px 0 0; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .stats div { display: grid; gap: 2px; }
 .stats dt { color: var(--steel); font-size: 0.85rem; order: 2; }
 .stats dd { margin: 0; font: 800 clamp(1.5rem, 4vw, 2.5rem) var(--display); letter-spacing: -0.02em; order: 1; }
@@ -34,3 +34,7 @@
 .demo p { color: color-mix(in srgb, var(--bg) 75%, var(--ink)); margin-top: 8px; }
 .demo .btn-ghost { background: transparent; color: var(--bg); border-color: color-mix(in srgb, var(--bg) 35%, transparent); }
 @media (min-width: 760px) { .demo { grid-template-columns: 1fr auto; align-items: center; padding: 36px 40px; } }
+
+/* Six cards fill whole rows at every width. */
+@media (min-width: 600px) { .home-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .home-grid { grid-template-columns: repeat(3, 1fr); } }

@@ -123,7 +123,7 @@ export default function Listing() {
                   <div className="row between">
                     <div><p><strong>{r.receiver_name}</strong>{r.org_name ? `, ${r.org_name}` : ''}</p>
                       <p className="small muted">{ORG_TYPES[r.org_type as keyof typeof ORG_TYPES]}, asked {when(r.created_at)}</p></div>
-                    <StatusBadge status={r.status} />
+                    {r.status === 'requested' ? <span className="badge badge-haldi">Needs your reply</span> : <StatusBadge status={r.status} />}
                   </div>
                   <p className="small"><Icon name="clock" /> Pickup around <strong>{clock(r.pickup_at)}</strong></p>
                   {r.note && <p className="note">"{r.note}"</p>}
@@ -179,7 +179,7 @@ function CTA({ l, live, user, onRequest, onRemove }: { l: Detail; live: boolean;
   }
   if (!live) return <p className="alert alert-info">This food is no longer available. <Link to="/browse">See what is near you</Link>.</p>;
   return (
-    <div className="stack" style={{ gap: 8 }}>
+    <div className="stack request-cta" style={{ gap: 8 }}>
       {r?.status === 'rejected' && <p className="small muted">Your last request was declined{r.reason ? `: ${r.reason}` : ''}.</p>}
       <button className="btn btn-primary btn-block" onClick={onRequest}>Request pickup</button>
       {!user && <p className="small muted">You will be asked to log in or try the demo.</p>}

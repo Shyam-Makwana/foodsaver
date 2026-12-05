@@ -59,7 +59,7 @@ export default function About() {
 
       <section className="stack" style={{ marginBottom: 40 }}>
         <h2>About this project</h2>
-        <p className="muted">FoodSaver started as a college project. It is free to use and open source on GitHub.</p>
+        <p className="muted">FoodSaver started as a student project. It is free to use and open source on GitHub.</p>
       </section>
 
       <Contact />

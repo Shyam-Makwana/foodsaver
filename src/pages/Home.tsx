@@ -77,7 +77,7 @@ export default function Home() {
           <Link to="/browse" className="btn btn-ghost btn-sm">See all<Icon name="arrow" /></Link>
         </div>
         {items === null ? <CardSkeletons count={6} /> : (
-          <div className="grid-cards">{items.slice(3, 9).map((l) => <ListingCard key={l.id} l={l} now={now} />)}</div>
+          <div className="grid-cards home-grid">{items.slice(3, 9).map((l) => <ListingCard key={l.id} l={l} now={now} />)}</div>
         )}
       </section>
 

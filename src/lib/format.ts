@@ -1,24 +1,22 @@
-const TZ = 'Asia/Kolkata';
-
 export function timeLeft(expiresAt: number, now = Date.now()) {
   const ms = expiresAt - now;
   if (ms <= 0) return { text: 'Expired', mins: 0 };
   const mins = Math.floor(ms / 60_000);
   const h = Math.floor(mins / 60), m = mins % 60;
   if (h >= 24) return { text: `${Math.floor(h / 24)} d ${h % 24} h left`, mins };
-  return { text: h ? `${h} h ${m} m left` : `${m} min left`, mins };
+  return { text: h ? `${h} h ${m} min left` : `${m} min left`, mins };
 }
 
-export const clock = (ms: number) => new Date(ms).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit', timeZone: TZ });
+export const clock = (ms: number) => new Date(ms).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
 
 export function when(ms: number) {
   const d = new Date(ms);
-  const today = new Date().toLocaleDateString('en-IN', { timeZone: TZ });
-  const yday = new Date(Date.now() - 86400_000).toLocaleDateString('en-IN', { timeZone: TZ });
-  const day = d.toLocaleDateString('en-IN', { timeZone: TZ });
+  const today = new Date().toLocaleDateString('en-IN');
+  const yday = new Date(Date.now() - 86400_000).toLocaleDateString('en-IN');
+  const day = d.toLocaleDateString('en-IN');
   if (day === today) return `Today, ${clock(ms)}`;
   if (day === yday) return `Yesterday, ${clock(ms)}`;
-  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', timeZone: TZ }) + `, ${clock(ms)}`;
+  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + `, ${clock(ms)}`;
 }
 
 export function ago(ms: number) {
