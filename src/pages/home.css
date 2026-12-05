@@ -1,0 +1,36 @@
+.hero { padding: 32px 0 24px; }
+.hero-grid { display: grid; gap: 32px; align-items: center; }
+.hero-copy { display: grid; gap: 20px; justify-items: start; }
+.hero h1 { font-size: clamp(2.25rem, 6vw, 3.6rem); max-width: 14ch; }
+.lede { font-size: 1.125rem; color: var(--ink-2); max-width: 46ch; }
+.live-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 0.875rem; font-weight: 600; }
+.live-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--leaf); box-shadow: 0 0 0 4px var(--leaf-soft); }
+.hero-cards { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(230px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; margin: 0 calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
+.hero-card { scroll-snap-align: start; }
+.hero-skel { min-height: 300px; }
+@media (min-width: 960px) {
+  .hero { padding: 64px 0 40px; }
+  .hero-grid { grid-template-columns: 1fr 1.05fr; gap: 48px; }
+  .hero-cards { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; overflow: visible; margin: 0; padding: 0; }
+  .hero-card.c0 { grid-row: span 2; align-self: center; }
+}
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 0; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stats div { display: grid; gap: 2px; }
+.stats dt { color: var(--steel); font-size: 0.85rem; order: 2; }
+.stats dd { margin: 0; font: 800 clamp(1.5rem, 4vw, 2.5rem) var(--display); letter-spacing: -0.02em; order: 1; }
+
+.section { padding-top: 56px; }
+@media (min-width: 900px) { .section { padding-top: 80px; } }
+.steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 16px; }
+@media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+.steps li { display: grid; gap: 8px; align-content: start; position: relative; }
+.steps h3 { display: flex; align-items: center; gap: 8px; font-size: 1.2rem; }
+.steps h3 svg { width: 20px; height: 20px; color: var(--steel); }
+.steps p { color: var(--ink-2); }
+.step-n { font: 800 0.85rem var(--display); width: 28px; height: 28px; border-radius: 8px; background: var(--haldi); color: #11201b; display: grid; place-items: center; }
+
+.demo { display: grid; gap: 20px; padding: 28px; background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.demo p { color: color-mix(in srgb, var(--bg) 75%, var(--ink)); margin-top: 8px; }
+.demo .btn-ghost { background: transparent; color: var(--bg); border-color: color-mix(in srgb, var(--bg) 35%, transparent); }
+@media (min-width: 760px) { .demo { grid-template-columns: 1fr auto; align-items: center; padding: 36px 40px; } }

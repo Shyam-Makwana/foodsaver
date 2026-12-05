@@ -1,0 +1,24 @@
+.listing-grid { display: grid; gap: 24px; }
+.listing-media { overflow: hidden; aspect-ratio: 4 / 3; }
+.listing-media img, .listing-media .tile { width: 100%; height: 100%; object-fit: cover; }
+.listing-title { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.big-servings { font: 700 1.25rem var(--display); color: var(--ink-2); }
+.big-servings .num { font-size: 2rem; color: var(--ink); }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.facts dt { font-size: 0.8rem; color: var(--steel); }
+.facts dd { margin: 0; font-weight: 600; font-size: 0.95rem; }
+.desc { font-size: 1.05rem; color: var(--ink-2); }
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.checks li { display: flex; gap: 10px; align-items: center; }
+.checks svg { width: 18px; height: 18px; color: var(--leaf); flex: none; }
+.listing-map { display: grid; gap: 8px; }
+.listing-map .map { height: 240px; }
+.donor { padding-top: 8px; }
+.section-sm { margin-top: 40px; display: grid; gap: 16px; }
+.req-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.req-list li { display: grid; gap: 10px; }
+.req-list svg { width: 15px; height: 15px; vertical-align: -2px; }
+@media (min-width: 900px) {
+  .listing-grid { grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
+  .listing-media { position: sticky; top: 88px; }
+}
